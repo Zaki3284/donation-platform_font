@@ -1,0 +1,13 @@
+<div class="page">
+  <h2>Statistiques</h2>
+
+  @if (!stats) {
+    <div class="empty">Aucune statistique disponible.</div>
+  } @else {
+    <div class="cards">
+      <div class="card"><div class="label">Total collecté</div><div class="value">{{ stats.totalFundsRaised }}</div></div>
+      <div class="card"><div class="label">Total dons</div><div class="value">{{ stats.totalDonationsCount }}</div></div>
+      <div class="card"><div class="label">Campagnes actives</div><div class="value">{{ stats.activeCampaignsCount }}</div></div>
+    </div>
+  }
+</div>

@@ -1,0 +1,46 @@
+<div class="login-container">
+  <div class="branding">
+    <img src="../../../assets/images/logo.png" alt="Logo" class="logo" />
+    <h1 class="title">Cr?er un compte</h1>
+    <p class="subtitle">Rejoignez la plateforme de dons</p>
+  </div>
+
+  @if (error$ | async; as errorMsg) {
+    <app-danger-message [msg]="errorMsg"></app-danger-message>
+  }
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="login-form">
+    <div class="form-field">
+      <label for="name">Nom complet</label>
+      <input id="name" type="text" formControlName="name" />
+      @if (name?.touched && name?.invalid) {
+        <small class="error">Nom requis</small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (email?.touched && email?.invalid) {
+        <small class="error">Email valide requis</small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" formControlName="password" />
+      @if (password?.touched && password?.invalid) {
+        <small class="error">Mot de passe min 6 caract?res</small>
+      }
+    </div>
+
+    <button type="submit" class="primary-btn" [disabled]="isLoading">
+      @if (isLoading) { Cr?ation... } @else { Cr?er le compte }
+    </button>
+  </form>
+
+  <div class="alt">
+    <span>D?j? inscrit ?</span>
+    <a routerLink="/login">Se connecter</a>
+  </div>
+</div>

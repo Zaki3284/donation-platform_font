@@ -1,0 +1,26 @@
+<div class="page">
+  <h2>Mes dons</h2>
+
+  @if (donations.length === 0) {
+    <div class="empty">Aucun don trouvé.</div>
+  } @else {
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Campagne</th>
+          <th>Montant</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (d of donations; track d.id) {
+          <tr>
+            <td>{{ d.campaignTitle }}</td>
+            <td>{{ d.amount }}</td>
+            <td>{{ d.date }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

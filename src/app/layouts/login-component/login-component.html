@@ -1,0 +1,38 @@
+<div class="login-container">
+  <div class="branding">
+    <img src="../../../assets/images/logo.png" alt="Logo" class="logo" />
+    <h1 class="title">Donation Platform</h1>
+    <p class="subtitle">Acc?s s?curis? aux dons et campagnes</p>
+  </div>
+
+  @if (error$ | async; as errorMsg) {
+    <app-danger-message [msg]="errorMsg"></app-danger-message>
+  }
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+    <div class="form-field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (email?.touched && email?.invalid) {
+        <small class="error">Email valide requis</small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" formControlName="password" />
+      @if (password?.touched && password?.invalid) {
+        <small class="error">Mot de passe requis</small>
+      }
+    </div>
+
+    <button type="submit" class="primary-btn" [disabled]="isLoading">
+      @if (isLoading) { Connexion... } @else { Se connecter }
+    </button>
+  </form>
+
+  <div class="alt">
+    <span>Pas de compte ?</span>
+    <a routerLink="/register">Cr?er un compte</a>
+  </div>
+</div>

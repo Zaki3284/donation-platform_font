@@ -1,0 +1,22 @@
+<div class="page">
+  <h2>Bienvenue {{ user?.name || user?.nom }}</h2>
+  <p class="muted">Voici un aperçu rapide de la plateforme.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">Campagnes actives</div>
+      <div class="value">{{ activeCampaignsCount }}</div>
+    </div>
+
+    @if (isAdmin && stats) {
+      <div class="card">
+        <div class="label">Total collecté</div>
+        <div class="value">{{ stats.totalFundsRaised }}</div>
+      </div>
+      <div class="card">
+        <div class="label">Total des dons</div>
+        <div class="value">{{ stats.totalDonationsCount }}</div>
+      </div>
+    }
+  </div>
+</div>

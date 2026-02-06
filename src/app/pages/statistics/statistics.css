@@ -1,0 +1,5 @@
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+.label { color: #64748b; font-size: 0.9rem; }
+.value { font-size: 1.6rem; font-weight: 700; color: #1e40af; }
+.empty { padding: 1rem; background: #fff; border: 1px dashed #e5e7eb; border-radius: 8px; }

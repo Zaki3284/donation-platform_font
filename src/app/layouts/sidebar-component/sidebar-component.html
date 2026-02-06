@@ -1,0 +1,16 @@
+<aside class="sidebar">
+  <ul class="menu">
+    <li><a routerLink="/home/dashboard" routerLinkActive="active">Dashboard</a></li>
+    <li><a routerLink="/home/campaigns" routerLinkActive="active">Campagnes</a></li>
+    <li><a routerLink="/home/donations" routerLinkActive="active">Faire un don</a></li>
+    <li><a routerLink="/home/my-donations" routerLinkActive="active">Mes dons</a></li>
+
+    @if (user$ | async; as user) {
+      @if (user.role === 'ADMIN') {
+        <li><a routerLink="/home/create-campaign" routerLinkActive="active">Cr?er campagne</a></li>
+        <li><a routerLink="/home/users" routerLinkActive="active">Utilisateurs</a></li>
+        <li><a routerLink="/home/statistics" routerLinkActive="active">Statistiques</a></li>
+      }
+    }
+  </ul>
+</aside>

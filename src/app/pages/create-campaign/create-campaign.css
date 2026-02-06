@@ -1,0 +1,6 @@
+.form { max-width: 640px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+.field { display: flex; flex-direction: column; margin-bottom: 1rem; }
+label { font-weight: 600; margin-bottom: 0.25rem; }
+input, select, textarea { padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 8px; }
+.primary-btn { background: #1e40af; color: #fff; border: none; padding: 0.7rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.primary-btn:hover { background: #1d4ed8; }

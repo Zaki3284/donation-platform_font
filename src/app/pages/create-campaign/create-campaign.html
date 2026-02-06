@@ -1,0 +1,38 @@
+<div class="page">
+  <h2>Créer une campagne</h2>
+
+  @if (successMsg) { <app-success-message [msg]="successMsg"></app-success-message> }
+  @if (errorMsg) { <app-danger-message [msg]="errorMsg"></app-danger-message> }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+    <div class="field">
+      <label>Titre</label>
+      <input type="text" formControlName="title" />
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <textarea rows="4" formControlName="description"></textarea>
+    </div>
+    <div class="field">
+      <label>Objectif</label>
+      <input type="number" formControlName="goalAmount" />
+    </div>
+    <div class="field">
+      <label>Date début</label>
+      <input type="date" formControlName="startDate" />
+    </div>
+    <div class="field">
+      <label>Date fin</label>
+      <input type="date" formControlName="endDate" />
+    </div>
+    <div class="field">
+      <label>Statut</label>
+      <select formControlName="status">
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="TERMINEE">TERMINEE</option>
+      </select>
+    </div>
+
+    <button class="primary-btn" type="submit">Créer</button>
+  </form>
+</div>

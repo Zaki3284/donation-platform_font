@@ -1,0 +1,5 @@
+.layout { display: flex; flex-direction: column; height: 100vh; }
+.navbar { flex: 0 0 auto; }
+.main { display: flex; flex: 1; overflow: hidden; }
+.sidebar { flex: 0 0 240px; background: #0f172a; color: #fff; padding: 1rem; box-shadow: inset -1px 0 0 #1f2937; }
+.content { flex: 1; padding: 1.5rem; overflow-y: auto; background: #f8fafc; }

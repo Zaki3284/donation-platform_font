@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <div class="logo">
+    <img src="../../../assets/images/logo.png" alt="Logo" />
+    <span class="title">Donation Platform</span>
+  </div>
+
+  @if (user$ | async; as user) {
+    <div class="user">
+      <span class="user-name">{{ user.name || user.nom }}</span>
+      <span class="user-role">{{ user.role }}</span>
+    </div>
+  }
+
+  <button class="btn-logout" (click)="openLogoutConfirm(logoutModal)" title="Deconnexion">
+    Se deconnecter
+  </button>
+</nav>
+
+<ng-template #logoutModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Confirmation</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <p>Etes-vous sur de vouloir vous deconnecter ?</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Annuler</button>
+    <button type="button" class="btn btn-danger" (click)="modal.close('confirm')">Deconnexion</button>
+  </div>
+</ng-template>

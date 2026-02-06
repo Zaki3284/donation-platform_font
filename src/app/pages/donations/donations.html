@@ -1,0 +1,30 @@
+<div class="page">
+  <h2>Faire un don</h2>
+  <p class="muted">Choisissez une campagne et le montant.</p>
+
+  @if (successMsg) {
+    <app-success-message [msg]="successMsg"></app-success-message>
+  }
+  @if (errorMsg) {
+    <app-danger-message [msg]="errorMsg"></app-danger-message>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+    <div class="field">
+      <label>Campagne</label>
+      <select formControlName="campaignId">
+        <option value="">-- Choisir --</option>
+        @for (c of campaigns; track c.id) {
+          <option [value]="c.id">{{ c.title || c.titre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Montant</label>
+      <input type="number" formControlName="amount" />
+    </div>
+
+    <button class="primary-btn" type="submit">Valider le don</button>
+  </form>
+</div>

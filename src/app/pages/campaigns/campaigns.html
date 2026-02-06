@@ -1,0 +1,22 @@
+<div class="page">
+  <h2>Campagnes</h2>
+  <p class="muted">Liste des campagnes disponibles.</p>
+
+  @if (campaigns.length === 0) {
+    <div class="empty">Aucune campagne disponible.</div>
+  } @else {
+    <div class="grid">
+      @for (c of campaigns; track c.id) {
+        <div class="card">
+          <h3>{{ c.title || c.titre }}</h3>
+          <p class="desc">{{ c.description }}</p>
+          <div class="meta">
+            <span>Objectif: {{ c.goalAmount || c.objectifMontant }}</span>
+            <span>Collecté: {{ c.currentAmount || c.montantCollecte }}</span>
+          </div>
+          <span class="status">{{ c.status || c.statut }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>
